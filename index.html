@@ -90,11 +90,13 @@ img{display:block;max-width:100%;height:auto}p{text-wrap:pretty}a{color:inherit}
 .bar{display:flex;gap:8px;align-items:center;padding:11px 16px;border-bottom:4px solid var(--ink);font-size:14px;font-weight:600}.bar i{width:12px;height:12px;border-radius:50%;background:var(--loop)}.bar i+i{background:#e8c88a}.bar i+i+i{background:var(--stage)}.bar span{margin-left:8px}
 .jp h3{font-size:34px}.jp ul{margin:18px 0 24px;display:grid;gap:9px}.jp li{padding-left:32px;position:relative}
 .jp li::before{content:"";position:absolute;left:2px;top:.420em;width:16px;height:9px;border:solid var(--loop);border-width:0 0 4px 4px;rotate:-45deg}
-@media(max-width:860px){.jp{grid-template-columns:minmax(0,1fr)}}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(56px,6vw,80px)}
+.sites h3{font-size:28px;margin-top:32px}.sites p{margin-top:6px}.sites .go{display:inline-block;margin-top:12px;font-weight:600;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:860px){.jp{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.sites{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="work">
   <h2 data-en="Things I’ve made that are live right now">ผลงานที่เปิดให้ใช้จริงแล้ว</h2>
-  <p class="lead" data-en="One website and seven iPhone apps. Every link here opens the real thing.">เว็บ 1 เว็บ กับแอป iPhone อีก 7 ตัว กดลิงก์ไหนก็เจอของจริง</p>
+  <p class="lead" data-en="Three websites and seven iPhone apps. Every link here opens the real thing.">เว็บ 3 เว็บ กับแอป iPhone อีก 7 ตัว กดลิงก์ไหนก็เจอของจริง</p>
   <div class="jp">
     <a class="win" href="https://www.juniorpathgolf.com" aria-label="JuniorPath"><div class="bar"><i></i><i></i><i></i><span>juniorpathgolf.com</span></div><img src="img/juniorpath.webp" width="1495" height="812" alt="หน้าแรกของเว็บ JuniorPath แสดงปฏิทินแข่งกอล์ฟเยาวชน"></a>
     <div>
@@ -110,10 +112,24 @@ img{display:block;max-width:100%;height:auto}p{text-wrap:pretty}a{color:inherit}
       <a class="btn" href="https://www.juniorpathgolf.com" data-en="Visit JuniorPath">เปิดเว็บ JuniorPath</a>
     </div>
   </div>
+  <div class="sites">
+    <div>
+      <a class="win" href="https://wingtan.com" aria-label="วิ่งทัน"><div class="bar"><i></i><i></i><i></i><span>wingtan.com</span></div><img src="img/w-wingtan.webp" width="1495" height="750" alt="หน้าแรกของเว็บวิ่งทัน ชวนนักวิ่งตอบ 5 ข้อเพื่อหางานวิ่งที่เหมาะกับตัวเอง"></a>
+      <h3 data-en="Wingtan">วิ่งทัน</h3>
+      <p data-en="Runners answer 5 questions, get races that suit them, and hear before entries open.">นักวิ่งตอบ 5 คำถาม แล้วได้รายชื่องานวิ่งที่เหมาะกับตัวเอง พร้อมแจ้งเตือนก่อนเปิดรับสมัคร</p>
+      <a class="go" href="https://wingtan.com" data-en="Visit Wingtan">เปิดเว็บวิ่งทัน</a>
+    </div>
+    <div>
+      <a class="win" href="https://openloopstudios-a11y.github.io/EverGlowCountDown/" aria-label="EverGlow"><div class="bar"><i></i><i></i><i></i><span data-en="EverGlow website">เว็บ EverGlow</span></div><img src="img/w-everglow.webp" width="1495" height="750" alt="หน้าแรกของเว็บ EverGlow แนะนำแอปนับถอยหลัง"></a>
+      <h3>EverGlow</h3>
+      <p data-en="A landing page for the app, in English. It shows each screen, the price and a download button.">หน้าแนะนำแอปเป็นภาษาอังกฤษ พาดูทีละหน้าจอ บอกราคา แล้วกดดาวน์โหลดได้เลย</p>
+      <a class="go" href="https://openloopstudios-a11y.github.io/EverGlowCountDown/" data-en="Visit the EverGlow site">เปิดเว็บ EverGlow</a>
+    </div>
+  </div>
 </section>
 
 <style>
-.apps{padding-top:0}
+.apps{padding-top:0}.kind{font-size:34px;margin-bottom:28px}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{border-radius:32px;overflow:hidden;background:var(--c);color:var(--t);display:flex;flex-direction:column;text-decoration:none;transition:transform .2s}.card:hover{transform:translateY(-6px)}
 .card .txt{padding:28px 28px 0}.card h3{display:flex;align-items:center;gap:14px}.card h3 img{width:58px;border-radius:26%;border:3px solid #fff}
@@ -126,6 +142,7 @@ img{display:block;max-width:100%;height:auto}p{text-wrap:pretty}a{color:inherit}
 @media(max-width:600px){.big .card{flex-direction:column}.big .txt{padding:24px 24px 0}.shots{flex:none;height:270px}.small{gap:12px}.small .txt{padding:16px 16px 16px}.small h3{font-size:18px;flex-direction:column;align-items:flex-start}.small .pic{margin-inline:16px;height:150px}}
 </style>
 <section class="band apps" aria-label="Apps">
+  <h3 class="kind" data-en="And on your iPhone">แล้วก็มีแอปบน iPhone</h3>
   <div class="big" id="big"></div>
   <div class="small" id="small"></div>
 </section>
