@@ -224,9 +224,12 @@ $('small').innerHTML=small.map(a=>`<a class="card" href="${S+a[2]}" style="--c:$
 for(const li of $('steps').children)li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C150 110 190 84 190 48C190 18 172 6 150 6C128 6 110 18 110 48C110 84 150 110 300 110"/></svg>');
 const all=[...document.querySelectorAll('[data-en]')];all.forEach(e=>e.dataset.th=e.textContent);
 let lang='th';
-const set=l=>{lang=l;document.documentElement.lang=l;all.forEach(e=>e.textContent=e.dataset[l]);$('lang').textContent=l==='th'?'EN':'ไทย';$('lang').ariaLabel=l==='th'?'Switch to English':'เปลี่ยนเป็นภาษาไทย';try{localStorage.setItem('lang',l)}catch{}};
-$('lang').addEventListener('click',()=>set(lang==='th'?'en':'th'));
-try{if(localStorage.getItem('lang')==='en')set('en')}catch{}
+const set=l=>{lang=l;document.documentElement.lang=l;all.forEach(e=>e.textContent=e.dataset[l]);$('lang').textContent=l==='th'?'EN':'ไทย';$('lang').ariaLabel=l==='th'?'Switch to English':'เปลี่ยนเป็นภาษาไทย';};
+$('lang').addEventListener('click',()=>{set(lang==='th'?'en':'th');try{localStorage.setItem('lang',lang)}catch{}});
+let saved=null;try{saved=localStorage.getItem('lang')}catch{}
+// No choice saved yet: English unless the device uses Thai. Search engines keep the Thai page.
+const thai=[navigator.language,...(navigator.languages||[])].some(l=>/^th\b/i.test(l||'')),bot=/bot|crawl|spider/i.test(navigator.userAgent);
+if(saved?saved==='en':!thai&&!bot)set('en');
 $('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('jimjitrapon');b.textContent=lang==='th'?'คัดลอกแล้ว':'Copied'}catch{b.textContent='jimjitrapon'}setTimeout(()=>b.textContent=b.dataset[lang],2200)});
 }
 </script>
